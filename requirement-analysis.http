@@ -1,0 +1,6 @@
+POST http://localhost:8080/api/requirements/analyze
+Content-Type: application/json
+
+{
+  "userRequest": "Build a new URL shortener application. Users should be able to submit a long URL and receive a shortened URL. When someone visits the shortened URL, they should be redirected to the original URL."
+}
