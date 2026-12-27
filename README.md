@@ -166,3 +166,39 @@ Evaluate whether the agent correctly classifies this as BROWNFIELD.
 Afterward, test the ambiguous scenario.
 
 Then assess whether the Requirement Analysis Agent needs improvements before proceeding to the orchestrator and subsequent agents.
+
+## Correction to Project Status 
+
+# Mandatory Technology Requirements
+
+The Agentic Software Engineering System must be implemented using Java 21 and Spring Boot.
+Python is explicitly excluded from this project because the developer has no Python experience and wants to work entirely within the Java ecosystem.
+
+# Required Technology Stack
+
+Programming Language: Java 21
+Application Framework: Spring Boot 4.2.1
+AI Integration: Spring AI 2.1.1
+LLM Provider: OpenAI
+Build Tool: Maven
+Database: H2 (initial development)
+Testing: JUnit 5 and Spring Boot Test
+
+# Implementation Constraints
+All components of the Agentic Software Engineering System must use Java/Spring Boot, including:
+
+Requirement Analysis Agent
+Design Agent
+Coding Agent
+Testing Agent
+Review Agent
+Documentation Agent
+Orchestration Layer
+Workflow and task management
+File management and code execution services
+
+The system must generate and validate application code consistent with the selected Java/Spring Boot technology stack.
+
+Python must not be introduced as an implementation language or as a required runtime dependency.
+
+These requirements apply to the prototype and final demonstration.
