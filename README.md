@@ -167,12 +167,9 @@ Afterward, test the ambiguous scenario.
 
 Then assess whether the Requirement Analysis Agent needs improvements before proceeding to the orchestrator and subsequent agents.
 
-## Correction to Project Status 
+## Correction to Project Status - Mandatory Technology Requirements
 
-# Mandatory Technology Requirements
-
-The Agentic Software Engineering System must be implemented using Java 21 and Spring Boot.
-Python is explicitly excluded from this project because the developer has no Python experience and wants to work entirely within the Java ecosystem.
+The Agentic Software Engineering System must be implemented using Java 21 and Spring Boot. Python is explicitly excluded from this project.
 
 # Required Technology Stack
 
