@@ -3,6 +3,7 @@ package com.example.url_shortener_agentic.controller;
 import com.example.url_shortener_agentic.agent.RequirementAnalysisAgent;
 import com.example.url_shortener_agentic.dto.RequirementAnalysisRequest;
 import com.example.url_shortener_agentic.dto.RequirementAnalysisResult;
+import com.example.url_shortener_agentic.dto.WorkflowResult;
 import com.example.url_shortener_agentic.orchestrator.EngineeringOrchestrator;
 import org.springframework.web.bind.annotation.*;
 
@@ -18,7 +19,7 @@ public class RequirementAnalysisController {
     }
 
     @PostMapping("/analyze")
-    public RequirementAnalysisResult analyze(
+    public WorkflowResult analyze(
             @RequestBody RequirementAnalysisRequest request) {
 
         return engineeringOrchestrator.execute(
