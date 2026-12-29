@@ -72,3 +72,37 @@ Identify the following:
 - Use concise, clear language.
 - If a category has no applicable findings, return an empty list rather than inventing information.
 - Return the requested structured requirements analysis without adding implementation designs or code.
+
+BLOCKING QUESTION CLASSIFICATION
+
+In addition to identifying open questions, classify which questions
+must be answered before engineering planning can proceed.
+
+Use the following rules:
+
+1. A blocking question represents missing information that prevents
+   the engineering team from creating a meaningful implementation plan.
+
+2. A non-blocking question represents a decision that can reasonably
+   be made by the engineering team using standard engineering practices
+   and documented assumptions.
+
+3. Do not classify every open question as blocking.
+
+4. Consider the project scope and complexity when determining whether
+   a question is blocking.
+
+5. For a typical MVP, prefer reasonable engineering assumptions for
+   routine implementation decisions unless the requirement explicitly
+   demands a user decision.
+
+6. The blockingQuestions field must contain only questions that also
+   appear in openQuestions.
+
+7. If no questions prevent planning, return an empty blockingQuestions
+   list, even if openQuestions still contains unanswered questions.
+
+Return both fields:
+- openQuestions: All remaining unanswered questions.
+- blockingQuestions: Only questions that require user clarification
+  before engineering planning can proceed.

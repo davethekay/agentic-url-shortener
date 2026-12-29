@@ -10,6 +10,7 @@ public class RequirementAnalysisResult {
     private List<String> nonFunctionalRequirements;
     private List<String> assumptions;
     private List<String> openQuestions;
+    private List<String> blockingQuestions;
     private List<String> risks;
     private List<String> scopeOut;
 
@@ -59,6 +60,14 @@ public class RequirementAnalysisResult {
 
     public void setOpenQuestions(List<String> openQuestions) {
         this.openQuestions = openQuestions;
+    }
+
+    public List<String> getBlockingQuestions() {
+        return blockingQuestions;
+    }
+
+    public void setBlockingQuestions(List<String> blockingQuestions) {
+        this.blockingQuestions = blockingQuestions;
     }
 
     public List<String> getRisks() {
