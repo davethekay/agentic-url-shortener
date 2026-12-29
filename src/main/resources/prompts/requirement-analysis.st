@@ -106,3 +106,20 @@ Return both fields:
 - openQuestions: All remaining unanswered questions.
 - blockingQuestions: Only questions that require user clarification
   before engineering planning can proceed.
+
+STANDARD ENGINEERING DECISIONS
+
+For a typical URL shortener MVP, the following are non-blocking
+implementation decisions unless the user explicitly requires
+different behavior:
+
+- Return HTTP 400 Bad Request for invalid submitted URLs.
+- Return HTTP 404 Not Found for unknown short codes.
+- Generate sufficiently long random alphanumeric short codes.
+- Enforce short-code uniqueness and retry generation if a collision occurs.
+- Configure the production base URL through application configuration.
+- Use reasonable performance and availability defaults when no
+  measurable targets are specified.
+
+Do not classify these decisions as blocking questions merely because
+the user has not explicitly specified them.
