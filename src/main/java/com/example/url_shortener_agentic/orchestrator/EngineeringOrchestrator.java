@@ -30,8 +30,7 @@ public class EngineeringOrchestrator {
                 requirementAnalysisAgent.analyze(userRequest);
 
         // Step 4 Determine next workflow status
-        if ("AMBIGUOUS".equalsIgnoreCase(
-                analysisResult.getProjectType())) {
+        if (hasBlockingQuestions(analysisResult)) {
             status = WorkflowStatus.AWAITING_CLARIFICATION;
         } else {
             status = WorkflowStatus.READY_FOR_PLANNING;
@@ -72,17 +71,21 @@ public class EngineeringOrchestrator {
         // Step 4: Determine the next workflow status
         WorkflowStatus status;
 
-        if ("AMBIGUOUS".equalsIgnoreCase(
-                analysisResult.getProjectType())) {
-
+        if (hasBlockingQuestions(analysisResult)) {
             status = WorkflowStatus.AWAITING_CLARIFICATION;
-
         } else {
-
             status = WorkflowStatus.READY_FOR_PLANNING;
         }
 
         // Step 5: Return the updated workflow result
         return new WorkflowResult(status, analysisResult);
     }
+
+    private boolean hasBlockingQuestions(
+            RequirementAnalysisResult analysisResult) {
+
+        return analysisResult.getBlockingQuestions() != null
+                && !analysisResult.getBlockingQuestions().isEmpty();
+    }
+
 }
