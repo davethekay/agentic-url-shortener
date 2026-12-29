@@ -1,6 +1,7 @@
 package com.example.url_shortener_agentic.controller;
 
 import com.example.url_shortener_agentic.agent.RequirementAnalysisAgent;
+import com.example.url_shortener_agentic.dto.ClarificationRequest;
 import com.example.url_shortener_agentic.dto.RequirementAnalysisRequest;
 import com.example.url_shortener_agentic.dto.RequirementAnalysisResult;
 import com.example.url_shortener_agentic.dto.WorkflowResult;
@@ -24,5 +25,12 @@ public class RequirementAnalysisController {
 
         return engineeringOrchestrator.execute(
                 request.getUserRequest());
+    }
+
+    @PostMapping("/clarify")
+    public WorkflowResult clarify(
+            @RequestBody ClarificationRequest request) {
+
+        return engineeringOrchestrator.reassessRequirements(request);
     }
 }
