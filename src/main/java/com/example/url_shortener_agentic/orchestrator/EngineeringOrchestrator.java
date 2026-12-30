@@ -1,7 +1,9 @@
 package com.example.url_shortener_agentic.orchestrator;
 
 import com.example.url_shortener_agentic.agent.RequirementAnalysisAgent;
+import com.example.url_shortener_agentic.agent.RequirementReadinessValidator;
 import com.example.url_shortener_agentic.dto.RequirementAnalysisResult;
+import com.example.url_shortener_agentic.dto.RequirementReadinessResult;
 import com.example.url_shortener_agentic.dto.WorkflowResult;
 import org.springframework.stereotype.Service;
 import com.example.url_shortener_agentic.dto.ClarificationRequest;
@@ -10,11 +12,17 @@ import com.example.url_shortener_agentic.dto.ClarificationRequest;
 public class EngineeringOrchestrator {
 
     private final RequirementAnalysisAgent requirementAnalysisAgent;
+    private final RequirementReadinessValidator requirementReadinessValidator;
+    private final RequirementReadinessGuard requirementReadinessGuard;
 
     public EngineeringOrchestrator(
-            RequirementAnalysisAgent requirementAnalysisAgent) {
+            RequirementAnalysisAgent requirementAnalysisAgent,
+            RequirementReadinessValidator requirementReadinessValidator,
+            RequirementReadinessGuard requirementReadinessGuard) {
 
         this.requirementAnalysisAgent = requirementAnalysisAgent;
+        this.requirementReadinessValidator  = requirementReadinessValidator;
+        this.requirementReadinessGuard = requirementReadinessGuard;
     }
 
     public WorkflowResult execute(String userRequest) {
@@ -29,12 +37,21 @@ public class EngineeringOrchestrator {
         RequirementAnalysisResult analysisResult =
                 requirementAnalysisAgent.analyze(userRequest);
 
+        RequirementReadinessResult readinessResult =
+                requirementReadinessValidator.validate(
+                        userRequest, analysisResult);
+
+        readinessResult = requirementReadinessGuard.enforce(readinessResult, analysisResult);
+
         // Step 4 Determine next workflow status
-        if (hasBlockingQuestions(analysisResult)) {
-            status = WorkflowStatus.AWAITING_CLARIFICATION;
-        } else {
+        if (readinessResult.isReadyForPlanning()) {
             status = WorkflowStatus.READY_FOR_PLANNING;
+        } else {
+            status = WorkflowStatus.AWAITING_CLARIFICATION;
         }
+
+        analysisResult.setBlockingQuestions(
+                readinessResult.getBlockingQuestions());
 
         // Step 5: Return workflow status and analysis results
         return new WorkflowResult(status, analysisResult);
@@ -43,41 +60,43 @@ public class EngineeringOrchestrator {
     public WorkflowResult reassessRequirements(
             ClarificationRequest clarificationRequest) {
 
-        // Step1: Start with the original requirement
         StringBuilder combinedRequest = new StringBuilder();
 
         combinedRequest.append("Original requirement:\n");
-        combinedRequest.append(
-                clarificationRequest.getUserRequest());
-
-        // Step 2: Add the clarification questions and answers
+        combinedRequest.append(clarificationRequest.getUserRequest());
         combinedRequest.append("\n\nClarification responses:\n");
 
         clarificationRequest.getClarificationAnswers()
                 .forEach(answer -> {
                     combinedRequest.append("\nQuestion: ")
                             .append(answer.getQuestion());
-
                     combinedRequest.append("\nAnswer: ")
                             .append(answer.getAnswer())
                             .append("\n");
                 });
 
-        // Step 3: Reanalyze the combined requirement
-        RequirementAnalysisResult analysisResult =
-                requirementAnalysisAgent.analyze(
-                        combinedRequest.toString());
+        String updatedUserRequest = combinedRequest.toString();
 
-        // Step 4: Determine the next workflow status
+        RequirementAnalysisResult analysisResult =
+                requirementAnalysisAgent.analyze(updatedUserRequest);
+
+        RequirementReadinessResult readinessResult =
+                requirementReadinessValidator.validate(
+                        updatedUserRequest, analysisResult);
+
+        readinessResult = requirementReadinessGuard.enforce(readinessResult, analysisResult);
+
         WorkflowStatus status;
 
-        if (hasBlockingQuestions(analysisResult)) {
-            status = WorkflowStatus.AWAITING_CLARIFICATION;
-        } else {
+        if (readinessResult.isReadyForPlanning()) {
             status = WorkflowStatus.READY_FOR_PLANNING;
+        } else {
+            status = WorkflowStatus.AWAITING_CLARIFICATION;
         }
 
-        // Step 5: Return the updated workflow result
+        analysisResult.setBlockingQuestions(
+                readinessResult.getBlockingQuestions());
+
         return new WorkflowResult(status, analysisResult);
     }
 

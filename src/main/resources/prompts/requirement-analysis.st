@@ -107,6 +107,22 @@ Return both fields:
 - blockingQuestions: Only questions that require user clarification
   before engineering planning can proceed.
 
+CORE FUNCTIONAL REQUIREMENTS
+
+Missing information about fundamental product behavior must be
+classified as blocking when it materially changes what the
+application is expected to do.
+
+Examples include:
+- Whether a URL shortener must redirect to the original URL.
+- Whether shortened URLs must remain usable across application restarts.
+- Whether links should expire, when link lifetime is a product requirement.
+- Whether the application must provide an API, web interface, or
+  another explicitly required interaction method.
+
+Do not treat fundamental product behavior as a routine engineering
+decision simply because a conventional implementation exists.
+
 STANDARD ENGINEERING DECISIONS
 
 For a typical URL shortener MVP, the following are non-blocking
